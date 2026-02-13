@@ -1,0 +1,2438 @@
+Loading required package: ggplot2
+Loading required package: lattice
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.1.4     ✔ readr     2.1.6
+✔ forcats   1.0.1     ✔ stringr   1.5.2
+✔ lubridate 1.9.4     ✔ tibble    3.3.0
+✔ purrr     1.1.0     ✔ tidyr     1.3.1
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+✖ purrr::lift()   masks caret::lift()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+
+Attaching package: 'survival'
+
+The following object is masked from 'package:caret':
+
+    cluster
+
+Loading required package: ggpubr
+
+Attaching package: 'survminer'
+
+The following object is masked from 'package:survival':
+
+    myeloma
+
+Loading required package: Matrix
+
+Attaching package: 'Matrix'
+
+The following objects are masked from 'package:tidyr':
+
+    expand, pack, unpack
+
+Loaded glmnet 4.1-10
+corrplot 0.95 loaded
+
+Attaching package: 'psych'
+
+The following objects are masked from 'package:ggplot2':
+
+    %+%, alpha
+
+
+Attaching package: 'mice'
+
+The following object is masked from 'package:stats':
+
+    filter
+
+The following objects are masked from 'package:base':
+
+    cbind, rbind
+
+Warning messages:
+1: package 'caret' was built under R version 4.5.2 
+2: package 'tidyverse' was built under R version 4.5.2 
+3: package 'readr' was built under R version 4.5.2 
+4: package 'forcats' was built under R version 4.5.2 
+5: package 'grf' was built under R version 4.5.2 
+6: package 'psych' was built under R version 4.5.2 
+7: package 'mice' was built under R version 4.5.2 
+8: package 'missForest' was built under R version 4.5.2 
+[DEBUG] 18:25:36 - Preparing CGGA dataset and loading cleaned data
+Cleaned dataset not found. Harmonizing CGGA and running data cleaning...
+   ✅ Converted Grade encoding: 0→2, 1→3 (matches TCGA)
+   ✅ Extracted 1p/19q codeletion status (n codeleted = 168 )
+   ⚠️  EOR not available in CGGA dataset
+   ✅ Harmonized CGGA dataset saved with new confounders
+Reading data from cleaned_data_output/harmonized_input.csv ...
+Original data dimensions: 264 11 
+
+Missing value percentages saved to: Missing Data/harmonized_input_missingness_report.csv 
+
+Missing value percentages by column:
+      EOR       IDH 
+100.00000  11.36364 
+
+Removing 1 columns with >25% missing values (excluding critical variables):
+[1] "EOR"
+
+Missing value percentages after column removal saved to: Missing Data/harmonized_input_missingness_after_removal.csv 
+
+Missing value percentages after column removal:
+     IDH 
+11.36364 
+
+Rows with complete critical variables: 264 out of 264 
+
+Using missForest for imputation...
+missForest imputation completed.
+Out-of-bag imputation error estimate: 0 0.04487179 
+All missing values successfully imputed with missForest.
+All missing values successfully imputed.
+
+Cleaned dataset saved to cleaned_data_output/cleaned_dataset.csv 
+Imputed dataset saved to cleaned_data_output/imputed_dataset.rds 
+
+Summary of data cleaning:
+Original dimensions: 264 10 
+Columns removed: 1 
+Rows removed: 0 
+Missing values remaining: 0 
+    Study   OSmonths OSre Radiotherapy Chemotherapy Age Sex Grade          IDH
+1    CGGA  10.020534    1            1            1  43   0     3 IDH-wildtype
+2    CGGA 125.404517    0            0            1  47   0     2   IDH-mutant
+3    CGGA   8.082136    1            1            1  45   1     2   IDH-mutant
+4    CGGA   8.640657    1            0            1  42   1     2 IDH-wildtype
+5    CGGA  39.030801    1            1            0  56   1     3   IDH-mutant
+6    CGGA 120.377823    0            1            1  40   0     2   IDH-mutant
+7    CGGA  43.433265    0            0            1  44   1     2 IDH-wildtype
+8    CGGA  25.626283    0            1            0  44   1     2 IDH-wildtype
+9    CGGA  23.096509    0            0            1  27   0     2 IDH-wildtype
+10   CGGA  52.928131    1            1            1  43   1     3   IDH-mutant
+11   CGGA  50.891170    1            1            1  57   0     2 IDH-wildtype
+12   CGGA 112.098563    0            1            1  48   0     2   IDH-mutant
+13   CGGA  23.753593    1            1            0  34   0     2   IDH-mutant
+14   CGGA  23.030801    0            0            1  36   0     2   IDH-mutant
+15   CGGA  45.273101    1            1            1  30   1     2 IDH-wildtype
+16   CGGA 108.878850    0            1            1  61   0     2   IDH-mutant
+17   CGGA   7.030801    1            0            0  35   0     2 IDH-wildtype
+18   CGGA  22.472279    1            1            1  39   0     3 IDH-wildtype
+19   CGGA  88.574949    1            1            1  45   1     3   IDH-mutant
+20   CGGA  50.398357    1            1            1  17   1     2   IDH-mutant
+21   CGGA  13.864476    1            1            1  58   0     3   IDH-mutant
+22   CGGA  25.757700    1            1            1  44   1     3   IDH-mutant
+23   CGGA  86.406571    1            1            1  33   1     2   IDH-mutant
+24   CGGA 106.809035    0            1            1  46   0     3   IDH-mutant
+25   CGGA  82.299795    0            1            1  39   0     3 IDH-wildtype
+26   CGGA 105.626283    0            0            1  36   1     2   IDH-mutant
+27   CGGA  19.581109    1            1            1  37   1     2   IDH-mutant
+28   CGGA 105.166324    0            0            1  13   1     2 IDH-wildtype
+29   CGGA  45.108830    1            1            1  43   1     3   IDH-mutant
+30   CGGA 104.936345    0            1            1  41   0     2   IDH-mutant
+31   CGGA  23.885010    1            1            1  64   1     2 IDH-wildtype
+32   CGGA 104.739220    0            1            1  39   1     2   IDH-mutant
+33   CGGA 104.509240    0            0            1  51   1     2   IDH-mutant
+34   CGGA 104.476386    0            1            1  36   1     3   IDH-mutant
+35   CGGA 104.279261    0            1            1  39   1     3   IDH-mutant
+36   CGGA  57.987680    1            1            1  30   1     3   IDH-mutant
+37   CGGA  10.447639    0            1            1  36   1     2   IDH-mutant
+38   CGGA  13.404517    1            1            1  25   0     3 IDH-wildtype
+39   CGGA 101.256674    0            0            1  53   1     3   IDH-mutant
+40   CGGA 101.190965    0            1            1  43   0     2   IDH-mutant
+41   CGGA  15.638604    1            0            0  43   1     3   IDH-mutant
+42   CGGA 100.731006    0            0            1  30   1     2   IDH-mutant
+43   CGGA 100.402464    0            0            1  53   1     2   IDH-mutant
+44   CGGA  30.521561    1            1            1  59   0     3 IDH-wildtype
+45   CGGA 100.172485    0            0            1  49   0     3   IDH-mutant
+46   CGGA  99.942505    0            0            0  40   1     2   IDH-mutant
+47   CGGA  75.301848    1            1            1  31   1     3   IDH-mutant
+48   CGGA  22.406571    1            1            1  42   1     3 IDH-wildtype
+49   CGGA  22.012320    1            1            1  33   0     2 IDH-wildtype
+50   CGGA  86.275154    0            0            1  34   1     2 IDH-wildtype
+51   CGGA  67.909651    1            1            1  39   1     3   IDH-mutant
+52   CGGA  98.694045    0            0            0  32   0     3   IDH-mutant
+53   CGGA  98.431212    0            0            0  11   0     2 IDH-wildtype
+54   CGGA  96.229979    0            0            1  37   0     3   IDH-mutant
+55   CGGA  96.032854    0            0            1  35   0     3   IDH-mutant
+56   CGGA  95.474333    0            1            1  52   0     2   IDH-mutant
+57   CGGA  79.572895    0            1            1  41   1     3   IDH-mutant
+58   CGGA  58.907598    1            1            1  35   1     3   IDH-mutant
+59   CGGA  93.995893    0            1            1  45   0     3   IDH-mutant
+60   CGGA  88.772074    1            1            1  43   1     3   IDH-mutant
+61   CGGA  31.671458    0            0            0  65   1     3   IDH-mutant
+62   CGGA  94.094456    0            0            0  45   1     2   IDH-mutant
+63   CGGA  49.182752    0            1            0  39   1     2   IDH-mutant
+64   CGGA  93.995893    0            1            1  42   0     3 IDH-wildtype
+65   CGGA  23.063655    1            1            1  46   1     3   IDH-mutant
+66   CGGA   4.796715    1            1            1  33   0     2 IDH-wildtype
+67   CGGA  93.273101    0            0            0  43   0     2   IDH-mutant
+68   CGGA  93.043121    0            0            1  41   1     2   IDH-mutant
+69   CGGA  92.813142    0            1            1  56   1     2   IDH-mutant
+70   CGGA  63.211499    1            1            0  41   0     3 IDH-wildtype
+71   CGGA  92.616016    0            0            0  36   1     2   IDH-mutant
+72   CGGA  92.123203    0            1            1  40   1     2   IDH-mutant
+73   CGGA  92.123203    0            1            1  64   0     3 IDH-wildtype
+74   CGGA  91.893224    0            1            0  49   1     2   IDH-mutant
+75   CGGA  11.827515    0            1            1  37   0     3   IDH-mutant
+76   CGGA  91.334702    0            1            1  28   1     3   IDH-mutant
+77   CGGA  91.006160    0            0            1  34   1     3   IDH-mutant
+78   CGGA  54.833676    1            1            0  67   0     3   IDH-mutant
+79   CGGA  55.195072    1            1            1  39   1     3   IDH-mutant
+80   CGGA  90.053388    0            1            1  56   0     3   IDH-mutant
+81   CGGA  89.626283    0            0            0  29   0     3   IDH-mutant
+82   CGGA  89.363450    0            1            1  35   1     3   IDH-mutant
+83   CGGA  63.507187    1            0            0  42   1     3   IDH-mutant
+84   CGGA  89.133470    0            1            1  56   1     3   IDH-mutant
+85   CGGA  88.673511    0            1            1  35   1     3 IDH-wildtype
+86   CGGA  88.443532    0            1            1  41   0     3   IDH-mutant
+87   CGGA  11.137577    0            1            0  30   0     2 IDH-wildtype
+88   CGGA  67.285421    1            0            0  48   1     3   IDH-mutant
+89   CGGA  54.439425    1            1            0  46   0     3   IDH-mutant
+90   CGGA  87.720739    0            0            1  29   0     2   IDH-mutant
+91   CGGA  87.523614    0            0            1  29   1     2   IDH-mutant
+92   CGGA  87.227926    0            1            1  42   0     2 IDH-wildtype
+93   CGGA  87.227926    0            0            0  40   1     2   IDH-mutant
+94   CGGA  86.505133    0            1            0  69   0     2   IDH-mutant
+95   CGGA  86.275154    0            1            1  46   1     3   IDH-mutant
+96   CGGA  86.176591    0            1            1  45   1     2   IDH-mutant
+97   CGGA  10.940452    0            1            1  50   0     3   IDH-mutant
+98   CGGA  39.227926    1            1            0  43   1     2 IDH-wildtype
+99   CGGA  85.158111    0            1            1  38   1     3   IDH-mutant
+100  CGGA  84.960986    0            0            0  31   1     2   IDH-mutant
+101  CGGA  38.702259    1            1            1  24   0     3   IDH-mutant
+102  CGGA  84.271047    0            0            0  27   0     2   IDH-mutant
+103  CGGA  84.041068    0            1            1  44   0     3   IDH-mutant
+104  CGGA  34.464066    1            0            0  39   1     3   IDH-mutant
+105  CGGA   2.496920    1            0            0  57   0     2 IDH-wildtype
+106  CGGA  83.121150    0            1            1  46   1     2   IDH-mutant
+107  CGGA  83.121150    0            1            1  42   1     2   IDH-mutant
+108  CGGA  13.503080    1            1            1  19   0     3 IDH-wildtype
+109  CGGA  82.398357    0            1            1  50   1     2   IDH-mutant
+110  CGGA  55.392197    1            1            1  41   1     3 IDH-wildtype
+111  CGGA  82.201232    0            1            1  39   1     3   IDH-mutant
+112  CGGA  56.312115    1            1            1  47   1     3   IDH-mutant
+113  CGGA  82.036961    0            1            1  27   0     2   IDH-mutant
+114  CGGA  82.036961    0            0            1  41   1     3 IDH-wildtype
+115  CGGA  27.597536    1            0            0  53   1     2   IDH-mutant
+116  CGGA   6.833676    1            0            0  38   0     3   IDH-mutant
+117  CGGA  79.901437    0            1            0  39   1     3   IDH-mutant
+118  CGGA  79.737166    0            0            1  47   1     3   IDH-mutant
+119  CGGA  66.759754    1            1            1  51   1     3   IDH-mutant
+120  CGGA  79.605749    0            1            1  32   0     2 IDH-wildtype
+121  CGGA  46.554415    0            0            0  23   0     3   IDH-mutant
+122  CGGA  79.507187    0            1            1  43   0     3   IDH-mutant
+123  CGGA  27.597536    1            1            1  48   0     3   IDH-mutant
+124  CGGA  11.334702    0            0            0  26   0     3 IDH-wildtype
+125  CGGA  46.193018    0            0            0  27   0     3 IDH-wildtype
+126  CGGA  78.784394    0            0            0  37   1     2 IDH-wildtype
+127  CGGA  51.942505    1            1            1  34   0     3   IDH-mutant
+128  CGGA  52.763860    1            1            0  51   0     2 IDH-wildtype
+129  CGGA  24.640657    1            0            0  30   0     3   IDH-mutant
+130  CGGA  65.806982    0            0            0  24   0     3 IDH-wildtype
+131  CGGA  18.529774    1            1            1  31   1     3 IDH-wildtype
+132  CGGA  15.474333    1            1            1  28   0     3 IDH-wildtype
+133  CGGA  75.893224    0            1            0  35   0     2   IDH-mutant
+134  CGGA  76.188912    0            1            1  31   1     3   IDH-mutant
+135  CGGA  25.166324    1            1            1  44   1     3   IDH-mutant
+136  CGGA  75.958932    0            1            1  51   1     3   IDH-mutant
+137  CGGA  75.926078    0            1            1  48   0     2   IDH-mutant
+138  CGGA  75.794661    0            1            0  16   0     3 IDH-wildtype
+139  CGGA  75.597536    0            1            1  37   1     3   IDH-mutant
+140  CGGA  70.965092    0            0            0  26   1     2   IDH-mutant
+141  CGGA  74.480493    0            1            1  55   1     3 IDH-wildtype
+142  CGGA  74.447639    0            1            0  48   1     2   IDH-mutant
+143  CGGA  65.577002    0            1            1  59   1     3   IDH-mutant
+144  CGGA  73.232033    0            1            0  40   1     2   IDH-mutant
+145  CGGA  57.396304    0            1            1  45   0     3   IDH-mutant
+146  CGGA  73.100616    0            1            1  36   1     2   IDH-mutant
+147  CGGA   6.012320    0            1            0  34   1     2 IDH-wildtype
+148  CGGA  72.837782    0            1            0  47   0     2 IDH-wildtype
+149  CGGA  39.720739    0            1            0  48   1     2   IDH-mutant
+150  CGGA  72.772074    0            0            0  20   0     3 IDH-wildtype
+151  CGGA  72.574949    0            1            1  42   0     3 IDH-wildtype
+152  CGGA  49.051335    0            1            0  55   0     2   IDH-mutant
+153  CGGA  50.201232    1            1            1  40   0     2   IDH-mutant
+154  CGGA  71.622177    0            1            1  40   0     3   IDH-mutant
+155  CGGA   4.566735    1            0            0  44   0     3 IDH-wildtype
+156  CGGA  71.227926    0            1            1  26   0     3   IDH-mutant
+157  CGGA  70.965092    0            0            1  23   0     2   IDH-mutant
+158  CGGA  70.767967    0            1            1  38   1     3   IDH-mutant
+159  CGGA  70.505133    0            1            1  52   0     3   IDH-mutant
+160  CGGA  19.581109    1            1            1  45   1     3   IDH-mutant
+161  CGGA  24.476386    1            0            1  27   1     3 IDH-wildtype
+162  CGGA  69.585216    0            1            1  45   1     2   IDH-mutant
+163  CGGA  16.985626    1            1            1  61   1     3 IDH-wildtype
+164  CGGA  39.589322    0            1            1  72   1     3 IDH-wildtype
+165  CGGA  68.205339    0            1            1  49   1     3   IDH-mutant
+166  CGGA  55.720739    0            1            0  44   1     3   IDH-mutant
+167  CGGA  52.303901    0            1            1  30   0     2   IDH-mutant
+168  CGGA  67.811088    0            1            0  32   0     2 IDH-wildtype
+169  CGGA  66.825462    0            1            1  37   0     3   IDH-mutant
+170  CGGA  66.792608    0            0            0  12   0     2 IDH-wildtype
+171  CGGA  65.577002    0            1            1  37   0     3   IDH-mutant
+172  CGGA  65.511294    0            1            1  35   1     2   IDH-mutant
+173  CGGA  65.511294    0            1            1  46   0     3   IDH-mutant
+174  CGGA  65.248460    0            1            1  39   0     3   IDH-mutant
+175  CGGA  65.149897    0            1            1  33   0     3   IDH-mutant
+176  CGGA  64.919918    0            1            1  45   0     3   IDH-mutant
+177  CGGA  64.131417    0            1            1  33   1     3   IDH-mutant
+178  CGGA  15.408624    1            1            1  49   1     3 IDH-wildtype
+179  CGGA  44.714579    1            1            1  47   0     3   IDH-mutant
+180  CGGA  63.375770    0            1            0  45   0     3   IDH-mutant
+181  CGGA   9.626283    1            1            1  27   0     3 IDH-wildtype
+182  CGGA  28.090349    1            1            1  55   1     3 IDH-wildtype
+183  CGGA  11.268994    1            1            1  27   1     3 IDH-wildtype
+184  CGGA  26.316222    0            0            0  23   1     2 IDH-wildtype
+185  CGGA  24.640657    0            0            1  29   1     2   IDH-mutant
+186  CGGA  53.420945    0            0            1  36   1     3   IDH-mutant
+187  CGGA   3.613963    1            1            1  40   1     3 IDH-wildtype
+188  CGGA  51.186858    0            1            1  22   0     2 IDH-wildtype
+189  CGGA  50.299795    0            0            0  33   1     3   IDH-mutant
+190  CGGA  48.591376    0            0            0  33   1     2   IDH-mutant
+191  CGGA  48.427105    0            1            1  24   0     3   IDH-mutant
+192  CGGA  36.238193    1            1            0  25   1     2   IDH-mutant
+193  CGGA 155.236140    0            1            0  37   0     2   IDH-mutant
+194  CGGA  98.726899    1            1            1  31   1     2   IDH-mutant
+195  CGGA  93.043121    1            1            0  38   1     2   IDH-mutant
+196  CGGA  82.496920    1            1            0  45   1     2   IDH-mutant
+197  CGGA 144.887064    0            1            1  51   1     2   IDH-mutant
+198  CGGA  16.887064    1            1            0  32   1     3 IDH-wildtype
+199  CGGA 102.078029    1            1            0  36   0     2   IDH-mutant
+200  CGGA  86.505133    1            1            0  35   0     3   IDH-mutant
+201  CGGA 138.316222    0            1            1  29   0     2   IDH-mutant
+202  CGGA  49.511294    1            1            0  41   1     3   IDH-mutant
+203  CGGA 108.386037    1            1            0  39   0     2   IDH-mutant
+204  CGGA  83.843943    1            1            1  45   1     2   IDH-mutant
+205  CGGA  41.133470    1            1            0  26   1     2   IDH-mutant
+206  CGGA   5.552361    1            1            0  40   1     3 IDH-wildtype
+207  CGGA  29.338809    1            0            0  29   1     3 IDH-wildtype
+208  CGGA  68.106776    1            1            0  42   0     2 IDH-wildtype
+209  CGGA 129.544148    0            1            1  23   1     2   IDH-mutant
+210  CGGA  97.971253    1            1            0  39   1     3   IDH-mutant
+211  CGGA  30.521561    1            0            0  40   1     3   IDH-mutant
+212  CGGA  47.802875    1            1            0  27   0     3   IDH-mutant
+213  CGGA  28.254620    1            1            0  25   1     3   IDH-mutant
+214  CGGA  37.256674    1            1            1  34   0     3   IDH-mutant
+215  CGGA  54.242300    0            1            0  34   1     2   IDH-mutant
+216  CGGA  54.012320    0            1            1  30   0     3 IDH-wildtype
+217  CGGA  26.283368    1            1            1  56   0     3 IDH-wildtype
+218  CGGA  53.815195    0            0            0  44   0     2   IDH-mutant
+219  CGGA  56.114990    0            1            0  32   1     2 IDH-wildtype
+220  CGGA  53.420945    0            1            0  25   1     2 IDH-wildtype
+221  CGGA  52.829569    0            1            0  39   1     2 IDH-wildtype
+222  CGGA  52.106776    0            1            0  41   1     2   IDH-mutant
+223  CGGA  63.671458    0            0            0  40   0     2   IDH-mutant
+224  CGGA  52.435318    0            1            1  45   0     3   IDH-mutant
+225  CGGA  52.665298    0            1            0  42   1     2   IDH-mutant
+226  CGGA  50.135524    0            0            0  42   1     2   IDH-mutant
+227  CGGA  51.186858    0            1            1  45   1     3   IDH-mutant
+228  CGGA  51.219713    0            1            1  44   1     3   IDH-mutant
+229  CGGA  10.119097    1            1            0  53   1     2   IDH-mutant
+230  CGGA  28.353183    1            1            0  52   1     2   IDH-mutant
+231  CGGA  51.975359    0            1            1  46   0     2   IDH-mutant
+232  CGGA  48.755647    0            1            1  45   1     2   IDH-mutant
+233  CGGA  48.722793    0            1            1  50   1     2 IDH-wildtype
+234  CGGA  48.887064    0            0            0  30   1     2   IDH-mutant
+235  CGGA  15.441478    1            1            1  55   0     3 IDH-wildtype
+236  CGGA  49.609856    0            1            1  27   1     2   IDH-mutant
+237  CGGA   6.932238    1            0            0  59   1     3 IDH-wildtype
+238  CGGA  19.646817    1            1            1  51   0     3   IDH-mutant
+239  CGGA  63.408624    0            1            1  30   1     3   IDH-mutant
+240  CGGA  34.464066    1            1            1  33   1     3   IDH-mutant
+241  CGGA  47.572895    0            1            0  31   1     2   IDH-mutant
+242  CGGA  48.689938    0            1            1  31   1     2   IDH-mutant
+243  CGGA  26.414784    0            1            0  32   0     2   IDH-mutant
+244  CGGA  47.375770    0            1            1  43   1     2 IDH-wildtype
+245  CGGA  47.770021    0            1            1  53   0     2   IDH-mutant
+246  CGGA  12.714579    1            0            1  40   1     3   IDH-mutant
+247  CGGA  49.675565    0            1            1  58   1     3   IDH-mutant
+248  CGGA  63.211499    0            1            1  39   1     2   IDH-mutant
+249  CGGA  63.178645    0            1            0  58   0     2   IDH-mutant
+250  CGGA  63.145791    0            1            1  25   1     2   IDH-mutant
+251  CGGA  12.878850    1            1            1  62   0     3 IDH-wildtype
+252  CGGA  25.593429    1            1            1  36   1     3 IDH-wildtype
+253  CGGA   8.312115    1            1            1  28   0     3 IDH-wildtype
+254  CGGA  13.568789    0            1            0  37   0     2   IDH-mutant
+255  CGGA  45.207392    0            1            0  42   1     2   IDH-mutant
+256  CGGA  13.273101    1            1            1  48   1     2 IDH-wildtype
+257  CGGA  61.864476    0            0            1  42   1     2 IDH-wildtype
+258  CGGA  35.843943    0            1            0  41   0     2   IDH-mutant
+259  CGGA  33.609856    0            0            1  47   0     3   IDH-mutant
+260  CGGA  32.000000    0            1            1  42   0     3   IDH-mutant
+261  CGGA  55.786448    0            1            1  28   0     2   IDH-mutant
+262  CGGA  55.655031    0            1            0  40   0     2   IDH-mutant
+263  CGGA  55.655031    0            1            0  34   0     2   IDH-mutant
+264  CGGA  55.129363    0            1            1  45   0     2   IDH-mutant
+    Codel_1p19q
+1             0
+2             1
+3             0
+4             0
+5             1
+6             1
+7             0
+8             0
+9             0
+10            1
+11            0
+12            1
+13            1
+14            1
+15            0
+16            0
+17            0
+18            0
+19            1
+20            1
+21            0
+22            1
+23            1
+24            1
+25            0
+26            1
+27            1
+28            0
+29            1
+30            1
+31            0
+32            1
+33            1
+34            1
+35            1
+36            1
+37            1
+38            0
+39            1
+40            1
+41            1
+42            0
+43            1
+44            0
+45            1
+46            1
+47            1
+48            0
+49            0
+50            0
+51            1
+52            1
+53            0
+54            1
+55            1
+56            1
+57            1
+58            1
+59            0
+60            1
+61            1
+62            0
+63            1
+64            0
+65            1
+66            0
+67            1
+68            1
+69            1
+70            0
+71            0
+72            1
+73            0
+74            0
+75            1
+76            1
+77            1
+78            1
+79            1
+80            1
+81            1
+82            1
+83            1
+84            1
+85            0
+86            0
+87            0
+88            1
+89            1
+90            1
+91            0
+92            0
+93            0
+94            1
+95            0
+96            1
+97            0
+98            0
+99            1
+100           1
+101           1
+102           1
+103           1
+104           1
+105           0
+106           1
+107           1
+108           0
+109           1
+110           0
+111           1
+112           1
+113           1
+114           0
+115           1
+116           1
+117           1
+118           1
+119           1
+120           0
+121           1
+122           1
+123           1
+124           0
+125           0
+126           0
+127           1
+128           0
+129           1
+130           0
+131           0
+132           0
+133           1
+134           1
+135           1
+136           1
+137           1
+138           0
+139           1
+140           1
+141           0
+142           1
+143           1
+144           1
+145           1
+146           1
+147           0
+148           0
+149           1
+150           0
+151           0
+152           1
+153           1
+154           1
+155           0
+156           1
+157           1
+158           1
+159           1
+160           1
+161           0
+162           1
+163           0
+164           0
+165           1
+166           1
+167           1
+168           0
+169           1
+170           0
+171           1
+172           1
+173           1
+174           1
+175           1
+176           1
+177           1
+178           0
+179           1
+180           0
+181           0
+182           0
+183           0
+184           0
+185           1
+186           1
+187           0
+188           0
+189           1
+190           1
+191           1
+192           1
+193           1
+194           1
+195           1
+196           1
+197           1
+198           0
+199           0
+200           1
+201           1
+202           1
+203           1
+204           1
+205           1
+206           0
+207           0
+208           0
+209           1
+210           1
+211           1
+212           1
+213           1
+214           0
+215           1
+216           0
+217           0
+218           1
+219           0
+220           0
+221           0
+222           1
+223           1
+224           1
+225           1
+226           1
+227           1
+228           1
+229           1
+230           1
+231           1
+232           0
+233           0
+234           1
+235           0
+236           0
+237           0
+238           0
+239           1
+240           0
+241           1
+242           1
+243           1
+244           0
+245           1
+246           1
+247           1
+248           1
+249           1
+250           1
+251           0
+252           0
+253           0
+254           1
+255           0
+256           0
+257           0
+258           1
+259           1
+260           1
+261           1
+262           1
+263           1
+264           1
+Loaded cleaned CGGA data dimensions: 264 10 
+Analysis settings:
+- Treatment: Chemotherapy 
+- Outcome type: OS 
+- Include Study as covariate: TRUE 
+
+🔍 DATASET FILTERING (Connor's Request)
+=====================================
+
+🧬 IDH STRATIFICATION ANALYSIS (Connor's Request)
+================================================
+IDH Status Distribution:
+
+  IDH-mutant IDH-wildtype 
+         189           75 
+
+IDH-Mutant patients: 189 
+IDH-Wildtype patients: 75 
+✅ IDH-stratified datasets saved for molecular heterogeneity analysis
+
+🧬 Running IDH-MUTANT analysis (Primary)
+=====================================
+Starting data preparation...
+Using Overall Survival (OS) as outcome
+Using survival outcome: OS 
+Time variable: OSmonths 
+Event indicator variable: OSre 
+
+🔍 Applying landmark analysis (landmark = 6 months)...
+   Excluding 0 patients with follow-up < 6 months
+     ( 0 events + 0 censored before landmark)
+   Adjusted survival times by subtracting 6 months
+   Remaining patients: 189 
+Transforming categorical variables...
+One-hot encoding Study variable...
+Found 1 unique study values: CGGA 
+Created column: Study_CGGA with 189 positive cases
+Removed original Study column
+Converting Chemotherapy to binary (0/1)...
+Original Chemotherapy values:
+
+  0   1 
+ 66 123 
+Chemotherapy is already binary (0/1), skipping conversion
+Chemotherapy after conversion:
+
+  0   1 
+ 66 123 
+✅ Including 1p/19q codeletion as confounder (n codeleted = 168 )
+Handling missing values...
+Converting Radiotherapy to binary (0/1)...
+Radiotherapy values after conversion: 46 143 
+Converting OSre to binary (0/1)...
+OSre values after conversion: 133 56 
+Missing value percentages by column:
+named numeric(0)
+
+Missing value percentages after column removal:
+named numeric(0)
+
+Rows with complete critical variables: 189 out of 189 
+Creating training and test sets...
+Training set size: 142 rows
+Test set size: 47 rows
+Treatment variable: Chemotherapy (excluded from covariates X)
+Including Study variables as covariates: Study_CGGA 
+Creating feature matrices...
+Converting remaining categorical variables to one-hot encoded matrices...
+Final feature matrix dimensions - Training: 142 8 
+Final feature matrix dimensions - Test: 47 8 
+Covariates in X: Radiotherapy, Age, Sex0, Sex1, Grade3, IDHIDH-wildtype, Codel_1p19q1, Study_CGGA 
+Treatment variable ( Chemotherapy ) distribution in training set: 50 92 
+Treatment variable ( Chemotherapy ) distribution in test set: 16 31 
+Event indicator ( OSre ) distribution in training set: 96 46 
+Event indicator ( OSre ) distribution in test set: 37 10 
+Variables for propensity score modeling: Radiotherapy, Age, Sex, Grade, IDH, Codel_1p19q, Study_CGGA 
+Running propensity score analysis for IDH-mutant...
+trainSet dimensions: 142 rows, 10 columns
+trainSet column names: OSmonths, OSre, Radiotherapy, Chemotherapy, Age, Sex, Grade, IDH, Codel_1p19q, Study_CGGA 
+Treatment column for propensity model: Chemotherapy 
+Variables used in model matrix: Radiotherapy, Age, Sex, Grade, IDH, Codel_1p19q, Study_CGGA 
+Formula string: ~  Radiotherapy + Age + Sex + Grade + IDH + Codel_1p19q + Study_CGGA 
+X_matrix_train dimensions: 142 rows, 7 columns
+Y_vector_train length: 142 
+Treatment column used for Y: Chemotherapy 
+Converting Y_vector_train to factor
+X_matrix_test dimensions: 47 rows, 7 columns
+Running cv.glmnet with alpha range: 0.01 to 0.99 
+Trying cv.glmnet with alpha = 0.5 
+Successfully ran cv.glmnet for alpha = 0.5 
+Successfully ran cv.glmnet for all alpha values
+Best alpha: 0.01 with optimal lambda: 0.1156987 
+Number of successful cv_models: 99 
+Using cv.glmnet model directly for prediction
+Predicting propensity scores
+Successfully predicted propensity scores
+Propensity score range (train): 0.3974971 0.8389011 
+Propensity score range (test): 0.3922246 0.8158034 
+trainSet_filtered dimensions: 142 rows, 10 columns
+W.hat_train dimensions: 142 rows, 1 columns
+Treatment column Chemotherapy in trainSet_filtered: TRUE 
+Treatment values in trainSet_filtered: NAs = 0 , unique = 0, 1 
+Creating correlation matrix with psych::corr.test
+Using 7 numeric columns for correlation matrix
+Correlation matrix dimensions: 7 7 
+Variable names: OSmonths, OSre, Radiotherapy, Chemotherapy, Age, Study_CGGA, W_hat 
+Successfully created propensity scores histogram
+
+📊 CALCULATING OVERLAP WEIGHTS (Igor's Direction)
+==================================================
+Using overlap weights instead of filtering/clipping
+This keeps all patients while focusing on regions with better overlap
+Extracting treatment variable from column: Chemotherapy 
+Treatment column exists in trainSet_with_scores: TRUE 
+Treatment column exists in testSet_with_scores: TRUE 
+Treatment variable extracted successfully:
+  Train set: length = 142 , NAs = 0 , unique values = 0, 1 
+  Test set: length = 47 , NAs = 0 , unique values = 0, 1 
+Overlap weights calculated:
+  Train set: mean = 1 , range = [ 0.3823 , 1.8583 ]
+  Test set: mean = 1 , range = [ 0.5153 , 1.9379 ]
+  All patients retained (no filtering)
+Excluding columns from trainSet_X: W_hat, Radiotherapy, Chemotherapy, OSmonths, OSre 
+Excluding columns from testSet_X: W_hat, Radiotherapy, Chemotherapy, OSmonths, OSre 
+
+Final dataset dimensions (ALL patients retained):
+trainSet_X dimensions: 142 rows, 6 columns
+testSet_X dimensions: 47 rows, 6 columns
+Total patients: 189 
+✅ Overlap weights implementation complete
+   - All patients retained (no filtering)
+   - Overlap weights calculated and normalized
+   - Ready for causal forest with sample.weights parameter
+✅ IDH-mutant analysis completed
+
+🧬 Running IDH-WILDTYPE analysis (Supplement)
+=============================================
+Starting data preparation...
+Using Overall Survival (OS) as outcome
+Using survival outcome: OS 
+Time variable: OSmonths 
+Event indicator variable: OSre 
+
+🔍 Applying landmark analysis (landmark = 6 months)...
+   Excluding 5 patients with follow-up < 6 months
+     ( 5 events + 0 censored before landmark)
+   Adjusted survival times by subtractingWarning message:
+ 6 months
+In cor(x, use = use, method = method) :   Remaining patients: the standard deviation is zero
+ 70 
+Transforming categorical variables...
+One-hot encoding Study variable...
+Found 1 unique study values: CGGA 
+Created column: Study_CGGA with 70 positive cases
+Removed original Study column
+Converting Chemotherapy to binary (0/1)...
+Original Chemotherapy values:
+
+ 0  1 
+25 45 
+Chemotherapy is already binary (0/1), skipping conversion
+Chemotherapy after conversion:
+
+ 0  1 
+25 45 
+✅ Including 1p/19q codeletion as confounder (n codeleted = 0 )
+Handling missing values...
+Converting Radiotherapy to binary (0/1)...
+Radiotherapy values after conversion: 19 51 
+Converting OSre to binary (0/1)...
+OSre values after conversion: 36 34 
+Missing value percentages by column:
+named numeric(0)
+
+Missing value percentages after column removal:
+named numeric(0)
+
+Rows with complete critical variables: 70 out of 70 
+Creating training and test sets...
+Training set size: 53 rows
+Test set size: 17 rows
+Treatment variable: Chemotherapy (excluded from covariates X)
+Including Study variables as covariates: Study_CGGA 
+Creating feature matrices...
+Converting remaining categorical variables to one-hot encoded matrices...
+Error in IDH-wildtype analysis: contrasts can be applied only to factors with 2 or more levels 
+Processing and splitting data...
+[DEBUG] 18:26:12 - Starting data preparation
+Starting data preparation...
+Using Overall Survival (OS) as outcome
+Using survival outcome: OS 
+Time variable: OSmonths 
+Event indicator variable: OSre 
+
+🔍 Applying landmark analysis (landmark = 6 months)...
+   Excluding 5 patients with follow-up < 6 months
+     ( 5 events + 0 censored before landmark)
+   Adjusted survival times by subtracting 6 months
+   Remaining patients: 259 
+Transforming categorical variables...
+One-hot encoding Study variable...
+Found 1 unique study values: CGGA 
+Created column: Study_CGGA with 259 positive cases
+Removed original Study column
+Converting Chemotherapy to binary (0/1)...
+Original Chemotherapy values:
+
+  0   1 
+ 91 168 
+Chemotherapy is already binary (0/1), skipping conversion
+Chemotherapy after conversion:
+
+  0   1 
+ 91 168 
+✅ Including 1p/19q codeletion as confounder (n codeleted = 168 )
+Handling missing values...
+Converting Radiotherapy to binary (0/1)...
+Radiotherapy values after conversion: 65 194 
+Converting OSre to binary (0/1)...
+OSre values after conversion: 169 90 
+Missing value percentages by column:
+named numeric(0)
+
+Missing value percentages after column removal:
+named numeric(0)
+
+Rows with complete critical variables: 259 out of 259 
+Creating training and test sets...
+Training set size: 195 rows
+Test set size: 64 rows
+Treatment variable: Chemotherapy (excluded from covariates X)
+Including Study variables as covariates: Study_CGGA 
+Creating feature matrices...
+Converting remaining categorical variables to one-hot encoded matrices...
+Final feature matrix dimensions - Training: 195 8 
+Final feature matrix dimensions - Test: 64 8 
+Covariates in X: Radiotherapy, Age, Sex0, Sex1, Grade3, IDHIDH-wildtype, Codel_1p19q1, Study_CGGA 
+Treatment variable ( Chemotherapy ) distribution in training set: 69 126 
+Treatment variable ( Chemotherapy ) distribution in test set: 22 42 
+Event indicator ( OSre ) distribution in training set: 124 71 
+Event indicator ( OSre ) distribution in test set: 45 19 
+Variables for propensity score modeling: Radiotherapy, Age, Sex, Grade, IDH, Codel_1p19q, Study_CGGA 
+Data preparation complete.
+✅ Using filtered dataset (MSKCC excluded) for primary analysis
+Running Kaplan-Meier analysis...
+[DEBUG] 18:26:12 - Running Kaplan-Meier analysis
+Length of times: 195 
+Length of events: 195 
+Length of treatment: 195 
+NA values in times: 0 
+NA values in events: 0 
+NA values in treatment: 0 
+Class of treatment variable: numeric 
+Converting treatment to factor
+Levels of treatment factor: 0, 1 
+After removing NAs - Length of times: 195 
+After removing NAs - Length of events: 195 
+After removing NAs - Length of treatment: 195 
+data_KM dimensions: 195 rows, 3 columns
+surv_object_KM dimensions: 195 rows, 2 columns
+fit_KM summary:
+Call: survfit(formula = surv_object_KM ~ treatment, data = data_KM)
+
+                treatment=0 
+    time n.risk n.event survival std.err lower 95% CI upper 95% CI
+   0.932     69       1    0.986  0.0144       0.9577        1.000
+   4.119     68       1    0.971  0.0202       0.9322        1.000
+   9.639     66       1    0.956  0.0247       0.9091        1.000
+  10.887     65       1    0.942  0.0283       0.8876        0.999
+  17.754     64       1    0.927  0.0315       0.8672        0.991
+  18.641     63       1    0.912  0.0343       0.8474        0.982
+  21.598     60       1    0.897  0.0369       0.8275        0.972
+  22.353     59       1    0.882  0.0393       0.8080        0.962
+  23.339     58       1    0.867  0.0414       0.7890        0.952
+  24.522     57       1    0.851  0.0434       0.7704        0.941
+  28.464     56       1    0.836  0.0452       0.7521        0.930
+  30.238     54       1    0.821  0.0470       0.7336        0.918
+  33.031     53       1    0.805  0.0486       0.7154        0.906
+  33.228     52       1    0.790  0.0500       0.6975        0.894
+  41.803     47       1    0.773  0.0517       0.6779        0.881
+  43.511     44       1    0.755  0.0534       0.6575        0.868
+  46.764     41       1    0.737  0.0552       0.6362        0.853
+  48.439     36       1    0.716  0.0574       0.6124        0.838
+  48.834     35       1    0.696  0.0593       0.5890        0.822
+  57.211     30       1    0.673  0.0617       0.5622        0.805
+  57.507     29       1    0.650  0.0637       0.5359        0.787
+  61.285     25       1    0.624  0.0663       0.5063        0.768
+  62.107     23       1    0.596  0.0687       0.4759        0.748
+  76.497     15       1    0.557  0.0748       0.4279        0.724
+  80.505     14       1    0.517  0.0793       0.3827        0.698
+  87.043      8       1    0.452  0.0920       0.3036        0.674
+  91.971      6       1    0.377  0.1030       0.2206        0.644
+ 102.386      2       1    0.188  0.1429       0.0427        0.833
+
+                treatment=1 
+  time n.risk n.event survival std.err lower 95% CI upper 95% CI
+  2.31    126       1    0.992  0.0079        0.977        1.000
+  2.64    125       1    0.984  0.0111        0.963        1.000
+  4.02    124       1    0.976  0.0136        0.950        1.000
+  5.27    122       1    0.968  0.0157        0.938        0.999
+  6.88    120       1    0.960  0.0175        0.926        0.995
+  7.27    119       1    0.952  0.0191        0.915        0.990
+  7.50    118       1    0.944  0.0206        0.905        0.985
+  7.86    117       1    0.936  0.0219        0.894        0.980
+  9.41    116       1    0.928  0.0232        0.884        0.974
+  9.44    115       1    0.920  0.0243        0.873        0.969
+  9.47    114       1    0.912  0.0254        0.863        0.963
+ 10.99    113       1    0.904  0.0264        0.853        0.957
+ 13.58    112       2    0.888  0.0283        0.834        0.945
+ 16.01    110       1    0.879  0.0292        0.824        0.939
+ 16.41    109       1    0.871  0.0300        0.814        0.932
+ 16.47    108       1    0.863  0.0308        0.805        0.926
+ 17.06    106       1    0.855  0.0316        0.795        0.919
+ 17.89    105       1    0.847  0.0323        0.786        0.913
+ 18.48    104       1    0.839  0.0330        0.777        0.906
+ 19.17    102       1    0.831  0.0337        0.767        0.899
+ 19.59    101       1    0.822  0.0344        0.758        0.893
+ 19.76    100       1    0.814  0.0350        0.748        0.886
+ 20.28     99       1    0.806  0.0356        0.739        0.879
+ 21.60     98       1    0.798  0.0362        0.730        0.872
+ 22.09     97       1    0.790  0.0367        0.721        0.865
+ 24.52     96       1    0.781  0.0372        0.712        0.858
+ 28.46     94       1    0.773  0.0378        0.702        0.851
+ 32.70     93       1    0.765  0.0383        0.693        0.843
+ 39.27     91       1    0.756  0.0387        0.684        0.836
+ 44.20     83       1    0.747  0.0393        0.674        0.828
+ 44.40     82       1    0.738  0.0399        0.664        0.821
+ 44.89     81       1    0.729  0.0404        0.654        0.813
+ 46.93     76       1    0.719  0.0410        0.643        0.804
+ 49.20     72       1    0.709  0.0416        0.632        0.796
+ 49.39     71       1    0.699  0.0422        0.621        0.787
+ 50.31     69       1    0.689  0.0428        0.610        0.778
+ 52.91     67       1    0.679  0.0434        0.599        0.770
+ 61.91     57       1    0.667  0.0443        0.586        0.760
+ 69.30     50       1    0.654  0.0453        0.571        0.749
+ 77.84     38       1    0.636  0.0473        0.550        0.736
+ 82.57     30       1    0.615  0.0502        0.524        0.722
+ 82.77     28       1    0.593  0.0530        0.498        0.707
+
+Attempting to create basic Kaplan-Meier plot...
+Extracting survival curve data...
+Structure of km_summary:
+List of 20
+ $ n            : int [1:2] 69 126
+ $ time         : num [1:70] 0.932 4.119 9.639 10.887 17.754 ...
+ $ n.risk       : num [1:70] 69 68 66 65 64 63 60 59 58 57 ...
+ $ n.event      : num [1:70] 1 1 1 1 1 1 1 1 1 1 ...
+ $ n.censor     : num [1:70] 0 0 1 0 0 0 2 0 0 0 ...
+ $ surv         : num [1:70] 0.986 0.971 0.956 0.942 0.927 ...
+ $ std.err      : num [1:70] 0.0144 0.0202 0.0247 0.0283 0.0315 ...
+ $ cumhaz       : num [1:70] 0.0145 0.0292 0.0444 0.0597 0.0754 ...
+ $ std.chaz     : num [1:70] 0.0145 0.0206 0.0256 0.0299 0.0337 ...
+ $ strata       : Factor w/ 2 levels "treatment=0",..: 1 1 1 1 1 1 1 1 1 1 ...
+ $ type         : chr "right"
+ $ logse        : logi TRUE
+ $ conf.int     : num 0.95
+ $ conf.type    : chr "log"
+ $ lower        : num [1:70] 0.958 0.932 0.909 0.888 0.867 ...
+ $ upper        : num [1:70] 1 1 1 0.999 0.991 ...
+ $ t0           : num 0
+ $ call         : language survfit(formula = surv_object_KM ~ treatment, data = data_KM)
+ $ table        : num [1:2, 1:9] 69 126 69 126 69 ...
+  ..- attr(*, "dimnames")=List of 2
+  .. ..$ : chr [1:2] "treatment=0" "treatment=1"
+  .. ..$ : chr [1:9] "records" "n.max" "n.start" "events" ...
+ $ rmean.endtime: num [1:2] 149 149
+ - attr(*, "class")= chr "summary.survfit"
+NULL
+Skipping base R plot, using enhanced ggplot version only
+Creating enhanced plot with survminer...
+Creating KM plots with data dimensions: 195 x 3 
+Summary of data:
+      time              event        group  
+ Min.   :  0.9322   Min.   :0.0000   0: 69  
+ 1st Qu.: 31.4702   1st Qu.:0.0000   1:126  
+ Median : 52.9076   Median :0.0000          
+ Mean   : 54.8950   Mean   :0.3641          
+ 3rd Qu.: 80.2259   3rd Qu.:1.0000          
+ Max.   :149.2361   Max.   :1.0000          
+Attempting ggsurvplot with full options...
+Full ggsurvplot failed: object 'surv_obj' not found 
+Attempting ggsurvplot with minimal options...
+Minimal ggsurvplot failed: object 'surv_obj' not found 
+Creating manual plot...
+Successfully created enhanced Kaplan-Meier plot with survminer
+Successfully saved ggplot version of Kaplan-Meier plot
+Warning message:
+Fitting propensity score model...
+Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+ℹ Please use `linewidth` instead.
+ℹ The deprecated feature was likely used in the ggpubr package.
+  Please report the issue at <https://github.com/kassambara/ggpubr/issues>. 
+[DEBUG] 18:26:20 - Fitting propensity score model
+trainSet dimensions: 195 rows, 10 columns
+trainSet column names: OSmonths, OSre, Radiotherapy, Chemotherapy, Age, Sex, Grade, IDH, Codel_1p19q, Study_CGGA 
+Treatment column for propensity model: Chemotherapy 
+Variables used in model matrix: Radiotherapy, Age, Sex, Grade, IDH, Codel_1p19q, Study_CGGA 
+Formula string: ~  Radiotherapy + Age + Sex + Grade + IDH + Codel_1p19q + Study_CGGA 
+X_matrix_train dimensions: 195 rows, 7 columns
+Y_vector_train length: 195 
+Treatment column used for Y: Chemotherapy 
+Converting Y_vector_train to factor
+X_matrix_test dimensions: 64 rows, 7 columns
+Running cv.glmnet with alpha range: 0.01 to 0.99 
+Trying cv.glmnet with alpha = 0.5 
+Successfully ran cv.glmnet for alpha = 0.5 
+Successfully ran cv.glmnet for all alpha values
+Best alpha: 0.99 with optimal lambda: 0.02126259 
+Number of successful cv_models: 99 
+Using cv.glmnet model directly for prediction
+Predicting propensity scores
+Successfully predicted propensity scores
+Propensity score range (train): 0.3939397 0.7693435 
+Propensity score range (test): 0.3939397 0.7693435 
+trainSet_filtered dimensions: 195 rows, 10 columns
+W.hat_train dimensions: 195 rows, 1 columns
+Treatment column Chemotherapy in trainSet_filtered: TRUE 
+Treatment values in trainSet_filtered: NAs = 0 , unique = 0, 1 
+Creating correlation matrix with psych::corr.test
+Using 7 numeric columns for correlation matrix
+Correlation matrix dimensions: 7 7 
+Variable names: OSmonths, OSre, Radiotherapy, Chemotherapy, Age, Study_CGGA, W_hat 
+Successfully created propensity scores histogram
+
+📊 CALCULATING OVERLAP WEIGHTS (Igor's Direction)
+==================================================
+Using overlap weights instead of filtering/clipping
+This keeps all patients while focusing on regions with better overlap
+Extracting treatment variable from column: Chemotherapy 
+Treatment column exists in trainSet_with_scores: TRUE 
+Treatment column exists in testSet_with_scores: TRUE 
+Treatment variable extracted successfully:
+  Train set: length = 195 , NAs = 0 , unique values = 0, 1 
+  Test set: length = 64 , NAs = 0 , unique values = 0, 1 
+Overlap weights calculated:
+  Train set: mean = 1 , range = [ 0.546 , 1.8211 ]
+  Test set: mean = 1 , range = [ 0.5769 , 1.9243 ]
+  All patients retained (no filtering)
+Excluding columns from trainSet_X: W_hat, Radiotherapy, Chemotherapy, OSmonths, OSre 
+Excluding columns from testSet_X: W_hat, Radiotherapy, Chemotherapy, OSmonths, OSre 
+
+Final dataset dimensions (ALL patients retained):
+trainSet_X dimensions: 195 rows, 6 columns
+testSet_X dimensions: 64 rows, 6 columns
+Total patients: 259 
+✅ Overlap weights implementation complete
+Warning message:
+   - All patients retained (no filtering)
+   - Overlap weights calculated and normalized
+   - Ready for causal forest with sample.weights parameter
+In cor(x, use = use, method = method) : the standard deviation is zero
+Propensity score model results:
+Best alpha: 0.99 
+Optimal lambda: 0.02126259 
+Training set size (ALL patients retained): 195 
+Test set size (ALL patients retained): 64 
+✅ Overlap weights available - will use in causal forest
+Running causal forests with overlap weights...
+[DEBUG] 18:26:55 - Running causal forests with overlap weights
+
+🔧 Parallel processing: using 10 threads (of 12 available)
+
+📊 USING OVERLAP WEIGHTS (Igor's Direction)
+============================================
+Overlap weights provided - will use sample.weights parameter
+Train weights: mean = 1 , range = [ 0.546 , 1.8211 ]
+Test weights: mean = 1 , range = [ 0.5769 , 1.9243 ]
+Column types before conversion:
+Column 1 : character 
+Column 2 : character 
+Column 3 : character 
+Column 4 : character 
+Column 5 : character 
+Column 6 : character 
+Converting non-numeric features to numeric for causal forest...
+Converting training set feature matrix to numeric...
+NA values before conversion: 0 
+NA values after conversion: 195 
+Imputing 195 NAs introduced during conversion...
+Training set features converted to numeric matrix with dimensions: 195 6 
+Converting test set feature matrix to numeric...
+NA values before conversion: 0 
+NA values after conversion: 64 
+Imputing 64 NAs introduced during conversion...
+Test set features converted to numeric matrix with dimensions: 64 6 
+m_trainSet_X is matrix: TRUE 
+m_testSet_X is matrix: TRUE 
+Checking for NA values...
+NA values in X: 0 
+NA values in W: 0 
+NA values in times: 0 
+NA values in events: 0 
+NA values in W_hat: 0 
+Checking each vector individually for NAs...
+m_trainSet_W has NAs: FALSE 
+m_trainSet_times has NAs: FALSE 
+m_trainSet_events has NAs: FALSE 
+m_W_hat_train_adj2 has NAs: FALSE 
+Number of complete cases: 195 out of 195 
+After removing NAs - X dimensions: 195 rows, 6 columns
+After removing NAs - W length: 195 
+After removing NAs - times length: 195 
+After removing NAs - events length: 195 
+After removing NAs - W_hat length: 195 
+Checking for NA values in test set...
+NA values in test X: 0 
+NA values in test W: 0 
+NA values in test times: 0 
+NA values in test events: 0 
+NA values in test W_hat: 0 
+After removing NAs - test X dimensions: 64 rows, 6 columns
+After removing NAs - test W length: 64 
+After removing NAs - test times length: 64 
+After removing NAs - test events length: 64 
+After removing NAs - test W_hat length: 64 
+Column types after conversion:
+m_trainSet_X is a matrix with 6 columns
+First few values of first column: 43 47 42 56 44 44 
+All columns are numeric: TRUE 
+W is numeric: TRUE 
+times is numeric: TRUE 
+events is numeric: TRUE 
+W_hat is numeric: TRUE 
+Treatment variable (W) summary:
+Training set W values: 69 126 
+Test set W values: 22 42 
+Running causal_survival_forest for horizon 12 with target survival.probability
+X dimensions: 195 x 6 
+Y length: 195 
+W length: 195 
+D length: 195 
+W.hat length: 195 
+Sample of X: 43 47 42 56 44 0 0 1 1 1 3 2 2 3 2 0 0 0 0 0 0 1 0 1 0 
+Sample of Y: 4.020534 119.4045 2.640657 33.0308 37.43326 
+Sample of W: 1 1 1 0 1 
+Sample of D: 1 0 1 1 0 
+Sample of W.hat: 0.7693435 0.3939397 0.3939397 0.7693435 0.3939397 
+
+Running causal_survival_forest for horizon 12 with target survival.probability
+Input dimensions:
+X: 195 x 6 
+Y (times) length: 195 
+W (treatment) length: 195 
+D (events) length: 195 
+W.hat (propensity) length: 195 
+NA check:
+NA in X: 0 
+NA in Y: 0 
+NA in W: 0 
+NA in D: 0 
+NA in W.hat: 0 
+Data types:
+X is numeric: TRUE 
+Y is numeric: TRUE 
+W is numeric: TRUE 
+D is numeric: TRUE 
+W.hat is numeric: TRUE 
+Value ranges:
+Y range: 0.9322382 149.2361 
+W values: 69 126 
+D values: 124 71 
+W.hat range: 0.3939397 0.7693435 
+Using overlap weights for SP model at horizon 12 
+Successfully created causal_survival_forest model
+Calculating average treatment effect for SP model...
+ATE for SP model: -0.00456008 0.05384442 
+Generated predictions for test set with SP model
+Warning: SE methods disagree by >50% at horizon 12 (SP)
+  Evaluation forest SE: 0.0769
+  Conservative SE: 0.0021
+Stored SP results for horizon 12 
+Running causal_survival_forest for horizon 12 with target RMST
+
+Running causal_survival_forest for horizon 12 with target RMST
+Using overlap weights for RMST model at horizon 12 
+Successfully created RMST causal_survival_forest model
+Calculating average treatment effect for RMST model...
+ATE for RMST model: -0.1241459 0.3056393 
+Generated predictions for test set with RMST model
+Warning: SE methods disagree by >50% at horizon 12 (RMST)
+  Evaluation forest SE: 0.7683
+  Conservative SE: 0.0191
+Stored RMST results for horizon 12 
+Running causal_survival_forest for horizon 24 with target survival.probability
+X dimensions: 195 x 6 
+Y length: 195 
+W length: 195 
+D length: 195 
+W.hat length: 195 
+Sample of X: 43 47 42 56 44 0 0 1 1 1 3 2 2 3 2 0 0 0 0 0 0 1 0 1 0 
+Sample of Y: 4.020534 119.4045 2.640657 33.0308 37.43326 
+Sample of W: 1 1 1 0 1 
+Sample of D: 1 0 1 1 0 
+Sample of W.hat: 0.7693435 0.3939397 0.3939397 0.7693435 0.3939397 
+
+Running causal_survival_forest for horizon 24 with target survival.probability
+Input dimensions:
+X: 195 x 6 
+Y (times) length: 195 
+W (treatment) length: 195 
+D (events) length: 195 
+W.hat (propensity) length: 195 
+NA check:
+NA in X: 0 
+NA in Y: 0 
+NA in W: 0 
+NA in D: 0 
+NA in W.hat: 0 
+Data types:
+X is numeric: TRUE 
+Y is numeric: TRUE 
+W is numeric: TRUE 
+D is numeric: TRUE 
+W.hat is numeric: TRUE 
+Value ranges:
+Y range: 0.9322382 149.2361 
+W values: 69 126 
+D values: 124 71 
+W.hat range: 0.3939397 0.7693435 
+Using overlap weights for SP model at horizon 24 
+Successfully created causal_survival_forest model
+Calculating average treatment effect for SP model...
+ATE for SP model: -0.03542968 0.06655507 
+Generated predictions for test set with SP model
+Warning: SE methods disagree by >50% at horizon 24 (SP)
+  Evaluation forest SE: 0.1636
+  Conservative SE: 0.0024
+Stored SP results for horizon 24 
+Running causal_survival_forest for horizon 24 with target RMST
+
+Running causal_survival_forest for horizon 24 with target RMST
+Using overlap weights for RMST model at horizon 24 
+Successfully created RMST causal_survival_forest model
+Calculating average treatment effect for RMST model...
+ATE for RMST model: -0.4963653 0.9074101 
+Generated predictions for test set with RMST model
+Warning: SE methods disagree by >50% at horizon 24 (RMST)
+  Evaluation forest SE: 1.7029
+  Conservative SE: 0.0386
+Stored RMST results for horizon 24 
+Running causal_survival_forest for horizon 36 with target survival.probability
+X dimensions: 195 x 6 
+Y length: 195 
+W length: 195 
+D length: 195 
+W.hat length: 195 
+Sample of X: 43 47 42 56 44 0 0 1 1 1 3 2 2 3 2 0 0 0 0 0 0 1 0 1 0 
+Sample of Y: 4.020534 119.4045 2.640657 33.0308 37.43326 
+Sample of W: 1 1 1 0 1 
+Sample of D: 1 0 1 1 0 
+Sample of W.hat: 0.7693435 0.3939397 0.3939397 0.7693435 0.3939397 
+
+Running causal_survival_forest for horizon 36 with target survival.probability
+Input dimensions:
+X: 195 x 6 
+Y (times) length: 195 
+W (treatment) length: 195 
+D (events) length: 195 
+W.hat (propensity) length: 195 
+NA check:
+NA in X: 0 
+NA in Y: 0 
+NA in W: 0 
+NA in D: 0 
+NA in W.hat: 0 
+Data types:
+X is numeric: TRUE 
+Y is numeric: TRUE 
+W is numeric: TRUE 
+D is numeric: TRUE 
+W.hat is numeric: TRUE 
+Value ranges:
+Y range: 0.9322382 149.2361 
+W values: 69 126 
+D values: 124 71 
+W.hat range: 0.3939397 0.7693435 
+Using overlap weights for SP model at horizon 36 
+Successfully created causal_survival_forest model
+Calculating average treatment effect for SP model...
+ATE for SP model: 0.02812125 0.08195741 
+Generated predictions for test set with SP model
+Warning: SE methods disagree by >50% at horizon 36 (SP)
+  Evaluation forest SE: 0.1719
+  Conservative SE: 0.0058
+Stored SP results for horizon 36 
+Running causal_survival_forest for horizon 36 with target RMST
+
+Running causal_survival_forest for horizon 36 with target RMST
+Using overlap weights for RMST model at horizon 36 
+Successfully created RMST causal_survival_forest model
+Calculating average treatment effect for RMST model...
+ATE for RMST model: -0.6880822 1.635849 
+Generated predictions for test set with RMST model
+Warning: SE methods disagree by >50% at horizon 36 (RMST)
+  Evaluation forest SE: 3.2730
+  Conservative SE: 0.0867
+Stored RMST results for horizon 36 
+Running causal_survival_forest for horizon 48 with target survival.probability
+X dimensions: 195 x 6 
+Y length: 195 
+W length: 195 
+D length: 195 
+W.hat length: 195 
+Sample of X: 43 47 42 56 44 0 0 1 1 1 3 2 2 3 2 0 0 0 0 0 0 1 0 1 0 
+Sample of Y: 4.020534 119.4045 2.640657 33.0308 37.43326 
+Sample of W: 1 1 1 0 1 
+Sample of D: 1 0 1 1 0 
+Sample of W.hat: 0.7693435 0.3939397 0.3939397 0.7693435 0.3939397 
+
+Running causal_survival_forest for horizon 48 with target survival.probability
+Input dimensions:
+X: 195 x 6 
+Y (times) length: 195 
+W (treatment) length: 195 
+D (events) length: 195 
+W.hat (propensity) length: 195 
+NA check:
+NA in X: 0 
+NA in Y: 0 
+NA in W: 0 
+NA in D: 0 
+NA in W.hat: 0 
+Data types:
+X is numeric: TRUE 
+Y is numeric: TRUE 
+W is numeric: TRUE 
+D is numeric: TRUE 
+W.hat is numeric: TRUE 
+Value ranges:
+Y range: 0.9322382 149.2361 
+W values: 69 126 
+D values: 124 71 
+W.hat range: 0.3939397 0.7693435 
+Using overlap weights for SP model at horizon 48 
+Successfully created causal_survival_forest model
+Calculating average treatment effect for SP model...
+ATE for SP model: 0.07095044 0.1003779 
+Generated predictions for test set with SP model
+Warning: SE methods disagree by >50% at horizon 48 (SP)
+  Evaluation forest SE: 0.1739
+  Conservative SE: 0.0041
+Stored SP results for horizon 48 
+Running causal_survival_forest for horizon 48 with target RMST
+
+Running causal_survival_forest for horizon 48 with target RMST
+Using overlap weights for RMST model at horizon 48 
+Successfully created RMST causal_survival_forest model
+Calculating average treatment effect for RMST model...
+ATE for RMST model: -0.07133427 2.483124 
+Generated predictions for test set with RMST model
+Warning: SE methods disagree by >50% at horizon 48 (RMST)
+  Evaluation forest SE: 5.0292
+  Conservative SE: 0.1627
+Stored RMST results for horizon 48 
+Running causal_survival_forest for horizon 60 with target survival.probability
+X dimensions: 195 x 6 
+Y length: 195 
+W length: 195 
+D length: 195 
+W.hat length: 195 
+Sample of X: 43 47 42 56 44 0 0 1 1 1 3 2 2 3 2 0 0 0 0 0 0 1 0 1 0 
+Sample of Y: 4.020534 119.4045 2.640657 33.0308 37.43326 
+Sample of W: 1 1 1 0 1 
+Sample of D: 1 0 1 1 0 
+Sample of W.hat: 0.7693435 0.3939397 0.3939397 0.7693435 0.3939397 
+
+Running causal_survival_forest for horizon 60 with target survival.probability
+Input dimensions:
+X: 195 x 6 
+Y (times) length: 195 
+W (treatment) length: 195 
+D (events) length: 195 
+W.hat (propensity) length: 195 
+NA check:
+NA in X: 0 
+NA in Y: 0 
+NA in W: 0 
+NA in D: 0 
+NA in W.hat: 0 
+Data types:
+X is numeric: TRUE 
+Y is numeric: TRUE 
+W is numeric: TRUE 
+D is numeric: TRUE 
+W.hat is numeric: TRUE 
+Value ranges:
+Y range: 0.9322382 149.2361 
+W values: 69 126 
+D values: 124 71 
+W.hat range: 0.3939397 0.7693435 
+Using overlap weights for SP model at horizon 60 
+Successfully created causal_survival_forest model
+Calculating average treatment effect for SP model...
+ATE for SP model: 0.1768471 0.1101404 
+Generated predictions for test set with SP model
+Warning: SE methods disagree by >50% at horizon 60 (SP)
+  Evaluation forest SE: 0.1742
+  Conservative SE: 0.0085
+Stored SP results for horizon 60 
+Running causal_survival_forest for horizon 60 with target RMST
+
+Running causal_survival_forest for horizon 60 with target RMST
+Using overlap weights for RMST model at horizon 60 
+Successfully created RMST causal_survival_forest model
+Calculating average treatment effect for RMST model...
+ATE for RMST model: 1.450207 3.379424 
+Generated predictions for test set with RMST model
+Warning: SE methods disagree by >50% at horizon 60 (RMST)
+  Evaluation forest SE: 7.0136
+  Conservative SE: 0.1838
+Stored RMST results for horizon 60 
+Running causal_survival_forest for horizon 72 with target survival.probability
+X dimensions: 195 x 6 
+Y length: 195 
+W length: 195 
+D length: 195 
+W.hat length: 195 
+Sample of X: 43 47 42 56 44 0 0 1 1 1 3 2 2 3 2 0 0 0 0 0 0 1 0 1 0 
+Sample of Y: 4.020534 119.4045 2.640657 33.0308 37.43326 
+Sample of W: 1 1 1 0 1 
+Sample of D: 1 0 1 1 0 
+Sample of W.hat: 0.7693435 0.3939397 0.3939397 0.7693435 0.3939397 
+
+Running causal_survival_forest for horizon 72 with target survival.probability
+Input dimensions:
+X: 195 x 6 
+Y (times) length: 195 
+W (treatment) length: 195 
+D (events) length: 195 
+W.hat (propensity) length: 195 
+NA check:
+NA in X: 0 
+NA in Y: 0 
+NA in W: 0 
+NA in D: 0 
+NA in W.hat: 0 
+Data types:
+X is numeric: TRUE 
+Y is numeric: TRUE 
+W is numeric: TRUE 
+D is numeric: TRUE 
+W.hat is numeric: TRUE 
+Value ranges:
+Y range: 0.9322382 149.2361 
+W values: 69 126 
+D values: 124 71 
+W.hat range: 0.3939397 0.7693435 
+Using overlap weights for SP model at horizon 72 
+Successfully created causal_survival_forest model
+Calculating average treatment effect for SP model...
+ATE for SP model: 0.1955591 0.111248 
+Generated predictions for test set with SP model
+Warning: SE methods disagree by >50% at horizon 72 (SP)
+  Evaluation forest SE: 0.1739
+  Conservative SE: 0.0127
+Stored SP results for horizon 72 
+Running causal_survival_forest for horizon 72 with target RMST
+
+Running causal_survival_forest for horizon 72 with target RMST
+Using overlap weights for RMST model at horizon 72 
+Successfully created RMST causal_survival_forest model
+Calculating average treatment effect for RMST model...
+ATE for RMST model: 3.82646 4.380056 
+Generated predictions for test set with RMST model
+Warning: SE methods disagree by >50% at horizon 72 (RMST)
+  Evaluation forest SE: 8.9895
+  Conservative SE: 0.2124
+Stored RMST results for horizon 72 
+Running causal_survival_forest for horizon 84 with target survival.probability
+X dimensions: 195 x 6 
+Y length: 195 
+W length: 195 
+D length: 195 
+W.hat length: 195 
+Sample of X: 43 47 42 56 44 0 0 1 1 1 3 2 2 3 2 0 0 0 0 0 0 1 0 1 0 
+Sample of Y: 4.020534 119.4045 2.640657 33.0308 37.43326 
+Sample of W: 1 1 1 0 1 
+Sample of D: 1 0 1 1 0 
+Sample of W.hat: 0.7693435 0.3939397 0.3939397 0.7693435 0.3939397 
+
+Running causal_survival_forest for horizon 84 with target survival.probability
+Input dimensions:
+X: 195 x 6 
+Y (times) length: 195 
+W (treatment) length: 195 
+D (events) length: 195 
+W.hat (propensity) length: 195 
+NA check:
+NA in X: 0 
+NA in Y: 0 
+NA in W: 0 
+NA in D: 0 
+NA in W.hat: 0 
+Data types:
+X is numeric: TRUE 
+Y is numeric: TRUE 
+W is numeric: TRUE 
+D is numeric: TRUE 
+W.hat is numeric: TRUE 
+Value ranges:
+Y range: 0.9322382 149.2361 
+W values: 69 126 
+D values: 124 71 
+W.hat range: 0.3939397 0.7693435 
+Using overlap weights for SP model at horizon 84 
+Successfully created causal_survival_forest model
+Calculating average treatment effect for SP model...
+ATE for SP model: 0.2784145 0.1424739 
+Generated predictions for test set with SP model
+Warning: SE methods disagree by >50% at horizon 84 (SP)
+  Evaluation forest SE: 0.1879
+  Conservative SE: 0.0088
+Stored SP results for horizon 84 
+Running causal_survival_forest for horizon 84 with target RMST
+
+Running causal_survival_forest for horizon 84 with target RMST
+Using overlap weights for RMST model at horizon 84 
+Successfully created RMST causal_survival_forest model
+Calculating average treatment effect for RMST model...
+ATE for RMST model: 6.548259 5.425748 
+Generated predictions for test set with RMST model
+Warning: SE methods disagree by >50% at horizon 84 (RMST)
+  Evaluation forest SE: 11.0199
+  Conservative SE: 0.3069
+Stored RMST results for horizon 84 
+Running causal_survival_forest for horizon 96 with target survival.probability
+X dimensions: 195 x 6 
+Y length: 195 
+W length: 195 
+D length: 195 
+W.hat length: 195 
+Sample of X: 43 47 42 56 44 0 0 1 1 1 3 2 2 3 2 0 0 0 0 0 0 1 0 1 0 
+Sample of Y: 4.020534 119.4045 2.640657 33.0308 37.43326 
+Sample of W: 1 1 1 0 1 
+Sample of D: 1 0 1 1 0 
+Sample of W.hat: 0.7693435 0.3939397 0.3939397 0.7693435 0.3939397 
+
+Running causal_survival_forest for horizon 96 with target survival.probability
+Input dimensions:
+X: 195 x 6 
+Y (times) length: 195 
+W (treatment) length: 195 
+D (events) length: 195 
+W.hat (propensity) length: 195 
+NA check:
+NA in X: 0 
+NA in Y: 0 
+NA in W: 0 
+NA in D: 0 
+NA in W.hat: 0 
+Data types:
+X is numeric: TRUE 
+Y is numeric: TRUE 
+W is numeric: TRUE 
+D is numeric: TRUE 
+W.hat is numeric: TRUE 
+Value ranges:
+Y range: 0.9322382 149.2361 
+W values: 69 126 
+D values: 124 71 
+W.hat range: 0.3939397 0.7693435 
+Using overlap weights for SP model at horizon 96 
+Successfully created causal_survival_forest model
+Calculating average treatment effect for SP model...
+ATE for SP model: 0.4327754 0.1764501 
+Generated predictions for test set with SP model
+Warning: SE methods disagree by >50% at horizon 96 (SP)
+  Evaluation forest SE: 0.2997
+  Conservative SE: 0.0099
+Stored SP results for horizon 96 
+Running causal_survival_forest for horizon 96 with target RMST
+
+Running causal_survival_forest for horizon 96 with target RMST
+Using overlap weights for RMST model at horizon 96 
+Successfully created RMST causal_survival_forest model
+Calculating average treatment effect for RMST model...
+ATE for RMST model: 10.12768 6.284962 
+Generated predictions for test set with RMST model
+Warning: SE methods disagree by >50% at horizon 96 (RMST)
+  Evaluation forest SE: 12.8356
+  Conservative SE: 0.4026
+Stored RMST results for horizon 96 
+Running causal_survival_forest for horizon 108 with target survival.probability
+X dimensions: 195 x 6 
+Y length: 195 
+W length: 195 
+D length: 195 
+W.hat length: 195 
+Sample of X: 43 47 42 56 44 0 0 1 1 1 3 2 2 3 2 0 0 0 0 0 0 1 0 1 0 
+Sample of Y: 4.020534 119.4045 2.640657 33.0308 37.43326 
+Sample of W: 1 1 1 0 1 
+Sample of D: 1 0 1 1 0 
+Sample of W.hat: 0.7693435 0.3939397 0.3939397 0.7693435 0.3939397 
+
+Running causal_survival_forest for horizon 108 with target survival.probability
+Input dimensions:
+X: 195 x 6 
+Y (times) length: 195 
+W (treatment) length: 195 
+D (events) length: 195 
+W.hat (propensity) length: 195 
+NA check:
+NA in X: 0 
+NA in Y: 0 
+NA in W: 0 
+NA in D: 0 
+NA in W.hat: 0 
+Data types:
+X is numeric: TRUE 
+Y is numeric: TRUE 
+W is numeric: TRUE 
+D is numeric: TRUE 
+W.hat is numeric: TRUE 
+Value ranges:
+Y range: 0.9322382 149.2361 
+W values: 69 126 
+D values: 124 71 
+W.hat range: 0.3939397 0.7693435 
+Using overlap weights for SP model at horizon 108 
+Successfully created causal_survival_forest model
+Calculating average treatment effect for SP model...
+ATE for SP model: 0.4834775 0.2238297 
+Generated predictions for test set with SP model
+Warning: SE methods disagree by >50% at horizon 108 (SP)
+  Evaluation forest SE: 0.9716
+  Conservative SE: 0.0109
+Stored SP results for horizon 108 
+Running causal_survival_forest for horizon 108 with target RMST
+
+Running causal_survival_forest for horizon 108 with target RMST
+Using overlap weights for RMST model at horizon 108 
+Warning in (function (X, Y, W, D, W.hat = NULL, target = c("RMST", "survival.probability"),  :
+  Estimated censoring probabilities go as low as: 0.03198 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Successfully created RMST causal_survival_forest model
+Calculating average treatment effect for RMST model...
+ATE for RMST model: 14.10919 7.133166 
+Generated predictions for test set with RMST model
+Warning: SE methods disagree by >50% at horizon 108 (RMST)
+  Evaluation forest SE: 17.9887
+  Conservative SE: 0.4493
+Stored RMST results for horizon 108 
+Running causal_survival_forest for horizon 120 with target survival.probability
+X dimensions: 195 x 6 
+Y length: 195 
+W length: 195 
+D length: 195 
+W.hat length: 195 
+Sample of X: 43 47 42 56 44 0 0 1 1 1 3 2 2 3 2 0 0 0 0 0 0 1 0 1 0 
+Sample of Y: 4.020534 119.4045 2.640657 33.0308 37.43326 
+Sample of W: 1 1 1 0 1 
+Sample of D: 1 0 1 1 0 
+Sample of W.hat: 0.7693435 0.3939397 0.3939397 0.7693435 0.3939397 
+
+Running causal_survival_forest for horizon 120 with target survival.probability
+Input dimensions:
+X: 195 x 6 
+Y (times) length: 195 
+W (treatment) length: 195 
+D (events) length: 195 
+W.hat (propensity) length: 195 
+NA check:
+NA in X: 0 
+NA in Y: 0 
+NA in W: 0 
+NA in D: 0 
+NA in W.hat: 0 
+Data types:
+X is numeric: TRUE 
+Y is numeric: TRUE 
+W is numeric: TRUE 
+D is numeric: TRUE 
+W.hat is numeric: TRUE 
+Value ranges:
+Y range: 0.9322382 149.2361 
+W values: 69 126 
+D values: 124 71 
+W.hat range: 0.3939397 0.7693435 
+Using overlap weights for SP model at horizon 120 
+Successfully created causal_survival_forest model
+Calculating average treatment effect for SP model...
+ATE for SP model: 0.4366408 0.2296476 
+Generated predictions for test set with SP model
+Warning: SE methods disagree by >50% at horizon 120 (SP)
+  Evaluation forest SE: 0.9953
+  Conservative SE: 0.0083
+Stored SP results for horizon 120 
+Running causal_survival_forest for horizon 120 with target RMST
+
+Running causal_survival_forest for horizon 120 with target RMST
+Using overlap weights for RMST model at horizon 120 
+Warning in (function (X, Y, W, D, W.hat = NULL, target = c("RMST", "survival.probability"),  :
+  Estimated censoring probabilities go as low as: 0.0174 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Successfully created RMST causal_survival_forest model
+Calculating average treatment effect for RMST model...
+ATE for RMST model: 16.82299 10.00813 
+Generated predictions for test set with RMST model
+Warning in (function (X, Y, W, D, W.hat = NULL, target = c("RMST", "survival.probability"),  :
+  Estimated censoring probabilities go as low as: 0.02159 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning: SE methods disagree by >50% at horizon 120 (RMST)
+  Evaluation forest SE: 30.9138
+  Conservative SE: 0.3931
+Stored RMST results for horizon 120 
+Feature importance (SP) saved
+Feature importance (RMST) saved
+Warning messages:
+1: In implement_causal_forests(m_trainSet_X, m_trainSet_W, m_trainSet_times,  :
+  NAs introduced by coercion
+2: In implement_causal_forests(m_trainSet_X, m_trainSet_W, m_trainSet_times,  :
+  NAs introduced by coercion
+Causal forest results:
+3: In (function (X, Y, W, D, W.hat = NULL, target = c("RMST", "survival.probability"),  :
+  Estimated censoring probabilities are lower than 0.2 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M).
+4: In (function (X, Y, W, D, W.hat = NULL, target = c("RMST", "survival.probability"),  :
+  Estimated censoring probabilities are lower than 0.2 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M).
+  5:  horizon_selIn (function (X, Y, W, D, W.hat = NULL, target = c("RMST", "survival.probability"),  : ATE_estimate_train_SP ATE_se_train_SP
+  ATE_estimate_test_pred_SP Estimated censoring probabilities are lower than 0.2 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M).
+
+1           12           -0.00456008      0.05384442              -0.005082893
+2           24           -0.03542968      0.06655507              -0.0222037196: 
+3           36In (function (X, Y, W, D, W.hat = NULL, target = c("RMST", "survival.probability"),  :            0.02812125
+       0.08195741               0.038422951 Estimated censoring probabilities are lower than 0.05 and forest estimates may not be stable. Using a smaller target `horizon` may help.
+
+4 7:           48In (function (X, Y, W, D, W.hat = NULL, target = c("RMST", "survival.probability"),  :            0.07095044      0.10037786
+  Estimated censoring probabilities are lower than 0.2 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M).
+               0.060464202
+5           608:             0.17684706      0.11014039In (function (X, Y, W, D, W.hat = NULL, target = c("RMST", "survival.probability"),  :               0.145023354
+6 
+  Estimated censoring probabilities are lower than 0.05 and forest estimates may not be stable. Using a smaller target `horizon` may help.
+          72            0.195559139:       0.11124799In (function (X, Y, W, D, W.hat = NULL, target = c("RMST", "survival.probability"),  :               0.170122550
+7           84
+  Estimated censoring probabilities are lower than 0.05 and forest estimates may not be stable. Using a smaller target `horizon` may help.
+            0.27841453      0.14247387               0.238116736
+8           96            0.43277541      0.17645015               0.376179506
+9          108            0.48347746      0.22382972               0.464436053
+10         120            0.43664082      0.22964762               0.422408438
+   ATE_se_test_variance_SP ATE_se_test_conservative_SP
+1              0.006357977                 0.002071606
+2              0.008550706                 0.002430099
+3              0.010049204                 0.005829717
+4              0.011877484                 0.004148739
+5              0.013832022                 0.008516522
+6              0.014458508                 0.012662468
+7              0.017707676                 0.008779699
+8              0.020885252                 0.009852286
+9              0.028751274                 0.010900893
+10             0.029505353                 0.008283194
+   ATE_estimate_test_eval_SP ATE_se_test_eval_SP n_test E_value_test_SP
+1              -0.0292229315          0.07690451     64        1.290475
+2               0.0717068312          0.16357485     64        1.555773
+3               0.1061739142          0.17189148     64        1.740189
+4               0.0621778318          0.17387991     64        2.143993
+5               0.0459478043          0.17420879     64        5.759079
+6               0.0379207811          0.17394985     64        9.525458
+7              -0.0004428566          0.18794959     64              NA
+8              -0.1420387361          0.29974599     64              NA
+9               0.9383386526          0.97156046     64       27.609142
+10              0.7377223257          0.99533446     64       12.366932
+   horizon_sel ATE_estimate_train_RMST ATE_se_train_RMST
+1           12             -0.12414591         0.3056393
+2           24             -0.49636525         0.9074101
+3           36             -0.68808221         1.6358491
+4           48             -0.07133427         2.4831244
+5           60              1.45020747         3.3794241
+6           72              3.82646040         4.3800564
+7           84              6.54825864         5.4257478
+8           96             10.12767630         6.2849615
+9          108             14.10919268         7.1331661
+10         120             16.82299287        10.0081305
+   ATE_estimate_test_pred_RMST ATE_se_test_variance_RMST
+1                   -0.1121838                0.04260532
+2                   -0.4339006                0.11547248
+3                   -0.4300113                0.21602088
+4                    0.1977495                0.32966637
+5                    1.3832615                0.43940738
+6                    3.4424807                0.54717746
+7                    5.8119158                0.67589304
+8                    8.8317541                0.83144503
+9                   12.3899849                0.95221689
+10                  15.0741165                1.27584094
+   ATE_se_test_conservative_RMST ATE_estimate_test_eval_RMST
+1                     0.01908798                  0.04773131
+2                     0.03861015                 -0.39345610
+3                     0.08669370                  0.48050438
+4                     0.16270174                  1.43555922
+5                     0.18375591                  2.10109109
+6                     0.21236455                  2.56654800
+7                     0.30688059                  2.63667400
+8                     0.40256187                  2.86096297
+9                     0.44930164                 11.60539968
+10                    0.39314174                 11.18703450
+   ATE_se_test_eval_RMST n_test E_value_test_RMST
+1              0.7683064     64          1.119579
+2              1.7029098     64          1.178799
+3              3.2730009     64          1.145876
+4              5.0291660     64          1.084329
+5              7.0135845     64          1.237109
+6              8.9895116     64          1.397390
+7             11.0199269     64          1.545707
+8             12.8356317     64          1.720715
+9             17.9887127     64          1.920959
+10            30.9137755     64          2.066629
+
+🎯 DELAYED TREATMENT BENEFIT ANALYSIS (Connor's Request)
+===============================================
+Focusing on delayed/sustained treatment benefit rather than early effects
+Using stable, clinically meaningful timepoints (60-96 months)
+Framing results as 'windows of maximal benefit' with bootstrap CIs
+Estimating covariance matrix for CAST curve fitting via bootstrapping...
+[DEBUG] 18:27:49 - Estimating covariance matrix via bootstrapping
+Estimating covariance matrix via bootstrapping (200 samples)...
+  Bootstrap sample 10 of 200 
+  Bootstrap sample 20 of 200 
+  Bootstrap sample 30 of 200 
+  Bootstrap sample 40 of 200 
+  Bootstrap sample 50 of 200 
+  Bootstrap sample 60 of 200 
+  Bootstrap sample 70 of 200 
+  Bootstrap sample 80 of 200 
+  Bootstrap sample 90 of 200 
+  Bootstrap sample 100 of 200 
+  Bootstrap sample 110 of 200 
+  Bootstrap sample 120 of 200 
+  Bootstrap sample 130 of 200 
+  Bootstrap sample 140 of 200 
+  Bootstrap sample 150 of 200 
+  Bootstrap sample 160 of 200 
+  Bootstrap sample 170 of 200 
+  Bootstrap sample 180 of 200 
+  Bootstrap sample 190 of 200 
+  Bootstrap sample 200 of 200 
+  Ledoit-Wolf shrinkage applied: alpha = 0.0203 
+  Condition number before shrinkage: 1.180916e+04 
+  Condition number after shrinkage: 2.728013e+02 
+Covariance matrix estimated successfully (final condition number:Warning message:
+ 2.728013e+02 )
+Covariance matrix estimated for SP (dimensions:In matrix(as.numeric(testSet_X), nrow = nrow(testSet_X), ncol = ncol(testSet_X)) :
+  NAs introduced by coercion
+ 10 x 10 )
+Estimating covariance matrix via bootstrapping (200 samples)...
+  Bootstrap sample 10 of 200 
+  Bootstrap sample 20 of 200 
+  Bootstrap sample 30 of 200 
+  Bootstrap sample 40 of 200 
+  Bootstrap sample 50 of 200 
+  Bootstrap sample 60 of 200 
+  Bootstrap sample 70 of 200 
+  Bootstrap sample 80 of 200 
+  Bootstrap sample 90 of 200 
+  Bootstrap sample 100 of 200 
+  Bootstrap sample 110 of 200 
+  Bootstrap sample 120 of 200 
+  Bootstrap sample 130 of 200 
+  Bootstrap sample 140 of 200 
+  Bootstrap sample 150 of 200 
+  Bootstrap sample 160 of 200 
+  Bootstrap sample 170 of 200 
+  Bootstrap sample 180 of 200 
+  Bootstrap sample 190 of 200 
+  Bootstrap sample 200 of 200 
+  Ledoit-Wolf shrinkage applied: alpha = 0.0136 
+Warning message:
+  Condition number before shrinkage:In matrix(as.numeric(testSet_X), nrow = nrow(testSet_X), ncol = ncol(testSet_X)) :
+  3.026419e+05 
+ NAs introduced by coercion
+  Condition number after shrinkage: 5.990036e+02 
+Covariance matrix estimated successfully (final condition number: 5.990036e+02 )
+Covariance matrix estimated for RMST (dimensions: 10 x 10 )
+Running time-varying effects analysis with covariance-aware CAST fitting...
+[DEBUG] 18:42:03 - Running time-varying effects analysis
+Input dataframe dimensions: 10 10 
+Column names: horizon_sel, ATE_estimate_train_SP, ATE_se_train_SP, ATE_estimate_test_pred_SP, ATE_se_test_variance_SP, ATE_se_test_conservative_SP, ATE_estimate_test_eval_SP, ATE_se_test_eval_SP, n_test, E_value_test_SP 
+NA values in horizon_sel: 0 
+NA values in ATE_estimate_test_pred_SP : 0 
+NA values in ATE_se_test_eval_SP : 0 
+Filtered dataframe dimensions: 10 10 
+  horizon_sel ATE_estimate_train_SP ATE_se_train_SP ATE_estimate_test_pred_SP
+1          12           -0.00456008      0.05384442              -0.005082893
+2          24           -0.03542968      0.06655507              -0.022203719
+3          36            0.02812125      0.08195741               0.038422951
+4          48            0.07095044      0.10037786               0.060464202
+5          60            0.17684706      0.11014039               0.145023354
+6          72            0.19555913      0.11124799               0.170122550
+  ATE_se_test_variance_SP ATE_se_test_conservative_SP ATE_estimate_test_eval_SP
+1             0.006357977                 0.002071606               -0.02922293
+2             0.008550706                 0.002430099                0.07170683
+3             0.010049204                 0.005829717                0.10617391
+4             0.011877484                 0.004148739                0.06217783
+5             0.013832022                 0.008516522                0.04594780
+6             0.014458508                 0.012662468                0.03792078
+  ATE_se_test_eval_SP n_test E_value_test_SP
+1          0.07690451     64        1.290475
+2          0.16357485     64        1.555773
+3          0.17189148     64        1.740189
+4          0.17387991     64        2.143993
+5          0.17420879     64        5.759079
+6          0.17394985     64        9.525458
+Subset covariance matrix to match 10 valid horizons
+  Original covariance: 10 x 10 
+  Subset covariance: 10 x 10 
+Fitting quadratic model with covariance-aware GLS
+Spline bootstrap CIs computed from 200 successful replicates
+Running time-varying effects analysis for RMST with covariance-aware CAST fitting...
+Warning message:
+[DEBUG] In doTryCatch(return(expr), name, parentenv, handler) :
+  No peaks detected in nonparametric model
+18:42:17 - Running time-varying effects analysis for RMST
+Input dataframe dimensions: 10 10 
+Column names: horizon_sel, ATE_estimate_train_RMST, ATE_se_train_RMST, ATE_estimate_test_pred_RMST, ATE_se_test_variance_RMST, ATE_se_test_conservative_RMST, ATE_estimate_test_eval_RMST, ATE_se_test_eval_RMST, n_test, E_value_test_RMST 
+NA values in horizon_sel: 0 
+NA values in ATE_estimate_test_pred_RMST : 0 
+NA values in ATE_se_test_eval_RMST : 0 
+Filtered dataframe dimensions: 10 10 
+  horizon_sel ATE_estimate_train_RMST ATE_se_train_RMST
+1          12             -0.12414591         0.3056393
+2          24             -0.49636525         0.9074101
+3          36             -0.68808221         1.6358491
+4          48             -0.07133427         2.4831244
+5          60              1.45020747         3.3794241
+6          72              3.82646040         4.3800564
+  ATE_estimate_test_pred_RMST ATE_se_test_variance_RMST
+1                  -0.1121838                0.04260532
+2                  -0.4339006                0.11547248
+3                  -0.4300113                0.21602088
+4                   0.1977495                0.32966637
+5                   1.3832615                0.43940738
+6                   3.4424807                0.54717746
+  ATE_se_test_conservative_RMST ATE_estimate_test_eval_RMST
+1                    0.01908798                  0.04773131
+2                    0.03861015                 -0.39345610
+3                    0.08669370                  0.48050438
+4                    0.16270174                  1.43555922
+5                    0.18375591                  2.10109109
+6                    0.21236455                  2.56654800
+  ATE_se_test_eval_RMST n_test E_value_test_RMST
+1             0.7683064     64          1.119579
+2             1.7029098     64          1.178799
+3             3.2730009     64          1.145876
+4             5.0291660     64          1.084329
+5             7.0135845     64          1.237109
+6             8.9895116     64          1.397390
+Subset covariance matrix to match 10 valid horizons
+  Original covariance: 10 x 10 
+  Subset covariance: 10 x 10 
+Fitting quadratic model with covariance-aware GLS
+Spline bootstrap CIs computed from 200 successful replicates
+Warning message:
+In doTryCatch(return(expr), name, parentenv, handler) :
+  No peaks detected in nonparametric model
+Time-varying effects summary:
+          Metric Parametric_Peak_Time Parametric_Peak_Effect
+horizons      SP              7.15438             -0.0297529
+horizons1   RMST             30.05707             -0.7128876
+          Parametric_Half_Life Nonparametric_Peak_Time
+horizons              23.23841                      NA
+horizons1             14.11042                      NA
+          Nonparametric_Peak_Effect
+horizons                         NA
+horizons1                        NA
+Plotting subgroup CAST curves...
+[DEBUG] 18:42:29 - Plotting subgroup CAST curves
+Plotting subgroup CAST curves for RMST 
+  Processing subgroup: Age < Median 
+  Processing subgroup: Age >= Median 
+  Processing subgroup: Male 
+  Processing subgroup: Female 
+  Processing subgroup: Grade 2 
+  Processing subgroup: Grade 3 
+  Processing subgroup: IDH Wildtype 
+  Processing subgroup: IDH Mutant 
+Saved subgroup CAST curves plot to cleaned_data_output/subgroup_cast_curves/subgroup_cast_curves_RMST.png 
+✅ Subgroup CAST curves for RMST completed
+Warning messages:
+1: In matrix(as.numeric(trainSet_X_numeric), nrow = nrow(trainSet_X_numeric),  :
+  NAs introduced by coercion
+2: In matrix(as.numeric(testSet_X_numeric), nrow = nrow(testSet_X_numeric),  :
+  NAs introduced by coercion
+Plotting subgroup CAST curves for SP 
+  Processing subgroup: Age < Median 
+  Processing subgroup: Age >= Median 
+  Processing subgroup: Male 
+  Processing subgroup: Female 
+  Processing subgroup: Grade 2 
+  Processing subgroup: Grade 3 
+  Processing subgroup: IDH Wildtype 
+  Processing subgroup: IDH Mutant 
+Saved subgroup CAST curves plot to cleaned_data_output/subgroup_cast_curves/subgroup_cast_curves_SP.png 
+✅ Subgroup CAST curves for SP completed
+Warning messages:
+Running subgroup CATEs analysis for additional time horizons...
+1: [DEBUG] In matrix(as.numeric(trainSet_X_numeric), nrow = nrow(trainSet_X_numeric),  :
+ 18:43:05 - Running subgroup CATEs analysis for additional time horizons
+ NAs introduced by coercion
+2: In matrix(as.numeric(testSet_X_numeric), nrow = nrow(testSet_X_numeric),  :
+  NAs introduced by coercion
+Calculating subgroup CATEs for 36 months...
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_36m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_36m.png 
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_36m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_36m.png 
+Calculating subgroup CATEs for 48 months...
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_48m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_48m.png 
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_48m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_48m.png 
+Calculating subgroup CATEs for 60 months...
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_60m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_60m.png 
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_60m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_60m.png 
+Calculating subgroup CATEs for 72 months...
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_72m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_72m.png 
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_72m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_72m.png 
+Calculating subgroup CATEs for 84 months...
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_84m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_84m.png 
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_84m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_84m.png 
+Calculating subgroup CATEs for 96 months...
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_96m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_96m.png 
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_96m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_96m.png 
+Calculating subgroup CATEs for 108 months...
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_108m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_108m.png 
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_108m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_108m.png 
+Calculating subgroup CATEs for 120 months...
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_120m.csv 
+Plot saved to cleaned_data_output/subgroup_cates/subgroup_cates_SP_120m.png 
+Calculating subgroup-specific CATEs for Study 
+Study columns found: Study_CGGA 
+Dimensions of X: 195 6 
+Processing Study_CGGA 
+Data saved to cleaned_data_output/subgroup_cates/subgroup_cates_RMST_120m.csv 
+Plot saved toThere were 32 warnings (use warnings() to see them) cleaned_data_output/subgroup_cates/subgroup_cates_RMST_120m.png 
+
+Running validation tests...
+[DEBUG] 18:43:59 - Running validation tests
+Running dummy outcome tests...
+[DEBUG] 18:43:59 - Running dummy outcome tests
+=== Placebo Test: Treatment Permutation ===
+Input dimensions: trainSet_X: 195 x 6 
+Number of repetitions: 20 
+  Running placebo test for target: survival.probability 
+    Repetition 5 of 20 
+    Repetition 10 of 20 
+    Repetition 15 of 20 
+    Repetition 20 of 20 
+  Running placebo test for target: RMST 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04412 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02996 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01552 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04685 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02956 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01709 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01911 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.0117 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04453 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02861 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01288 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 5 of 20 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04948 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.0286 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01718 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04242 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02958 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01865 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04271 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02444 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.016 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.03963 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02111 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.00935 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.0415 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02038 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01436 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 10 of 20 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04628 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02565 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01482 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04335 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.0257 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01363 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.03909 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02968 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01478 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04565 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02841 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01709 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.03993 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02191 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01061 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 15 of 20 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04432 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02723 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01306 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04135 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02458 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01263 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.03953 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02841 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.0147 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04198 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02835 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01601 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04201 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02322 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01948 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 20 of 20 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04765 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.03618 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02006 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+=== Placebo test completed ===
+There were 50 or more warnings (use warnings() to see the first 50)✅ Dummy outcome tests completed
+
+Running fake confounder refutation tests...
+[DEBUG] 18:50:15 - Running fake confounder refutation tests
+=== Unobserved Confounder Sensitivity Test ===
+Confounder correlated with: Age 
+Confounder strengths: 0.1, 0.3, 0.5 
+Number of repetitions: 20 
+  Using feature ' Age ' (mean= 40.35 , sd= 10.56 )
+  Computing original (unconfounded) ATEs...
+  Original ATEs computed for survival.probability 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.04515 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02669 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01288 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+  Original ATEs computed for RMST 
+  Processing confounder strength: 0.1 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.04083 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.01151 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.0397 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.00968 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.02661 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.03328 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 5 of 20 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.02697 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.04329 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.02542 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.04004 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.02567 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.04421 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.02362 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.04059 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.0225 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 10 of 20 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.02239 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.0342 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.04416 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.02788 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.04983 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.02043 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.03026 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 15 of 20 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.04797 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.03374 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.03519 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.03504 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.02703 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.01987 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.02821 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.03558 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.02223 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 20 of 20 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.02276 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+  Processing confounder strength: 0.3 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.04673 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.04686 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 5 of 20 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.04621 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 10 of 20 
+    Repetition 15 of 20 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(Y_confounded),  :
+  Estimated censoring probabilities go as low as: 0.04686 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 20 of 20 
+  Processing confounder strength: 0.5 
+    Repetition 5 of 20 
+    Repetition 10 of 20 
+    Repetition 15 of 20 
+    Repetition 20 of 20 
+=== Unobserved confounder sensitivity test completed ===
+There were 50 or more warnings (use warnings() to see the first 50)  Confounder was correlated with: Age 
+✅ Fake confounder refutation tests completed
+
+Running negative control and noise variable tests...
+[DEBUG] 19:17:14 - Running negative control and noise variable tests
+=== Negative Control Analysis ===
+  seed: 123 | num_repetitions: 5 
+  Sub-test A: Random treatment assignment ( 5 repetitions)
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02667 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01626 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 2 of 5 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.03029 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01521 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02928 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01706 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 4 of 5 
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.03024 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01494 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.03732 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.0223 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+  Sub-test A complete: random treatment ATEs saved
+  Sub-test B: Real treatment with noise variables added ( 5 repetitions)
+Warning in causal_survival_forest(X = trainSet_X_noise, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.03042 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X_noise, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02231 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 2 of 5 
+Warning in causal_survival_forest(X = trainSet_X_noise, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01944 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X_noise, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.01106 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X_noise, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.03319 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X_noise, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02034 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+    Repetition 4 of 5 
+Warning in causal_survival_forest(X = trainSet_X_noise, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.03109 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X_noise, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02238 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X_noise, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.03362 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+Warning in causal_survival_forest(X = trainSet_X_noise, Y = as.vector(trainSet_times),  :
+  Estimated censoring probabilities go as low as: 0.02772 - an identifying assumption is that there exists a fixed positive constant M such that the probability of observing an event past the maximum follow-up time  is at least M (i.e. P(T > horizon | X) > M). This warning appears when M is less than 0.05, at which point causal survival forest can not be expected to deliver reliable estimates.
+  Sub-test B complete: noise variable ATEs saved
+There were 32 warnings (use warnings() to see them)=== Negative control analysis completed ===
+✅ Negative control and noise variable tests completed
+
+[DEBUG] 19:20:55 - Analysis complete
+
+Analysis for Treatment=Chemotherapy, Outcome=OS complete.
+Results saved in cleaned_data_output/ directory.
+[1] TRUE

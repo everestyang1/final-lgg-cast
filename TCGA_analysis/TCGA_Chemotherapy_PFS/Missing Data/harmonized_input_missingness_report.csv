@@ -1,0 +1,14 @@
+"Variable","Missing_Percentage","N_Missing","N_Total"
+"Chemotherapy",43.33,224,517
+"IDH",1.93,10,517
+"OSmonths",0.97,5,517
+"PFSmonths",0.97,5,517
+"OSre",0.77,4,517
+"PFSre",0.77,4,517
+"Age",0.77,4,517
+"Radiotherapy",0.58,3,517
+"Grade",0.39,2,517
+"EOR",0.39,2,517
+"Sex",0.19,1,517
+"Study",0,0,517
+"Codel_1p19q",0,0,517
